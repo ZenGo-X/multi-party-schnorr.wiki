@@ -40,9 +40,10 @@ signer signature: (𝔾, *g*, *G*).
 **Key Generation:** Each party chooses *x* and computes
 *Y* = *x* ⋅ *G*.  
 **Key Aggregation:** Compute 
-<img src="https://latex.codecogs.com/gif.latex?%24%7Bapk%20%5Cleftarrow%20%5Cprod_%7Bi%3D1%7D%5E%7Bn%7D%20H_1%28Y_i%2C%5C%7BY_1%2C...%2CY_n%5C%7D%29%5Ccdot%20Y_i%20%7D%24"/>
+*a**p**k* ← <img align="middle" src="https://latex.codecogs.com/gif.latex?%24%7B%5Cprod_%7Bi%3D1%7D%5E%7Bn%7D%7D%24"/> *H*<sub>1</sub>(*Y*<sub>*i*</sub>, {*Y*<sub>1</sub>, ..., *Y*<sub>*n*</sub>}) ⋅ *Y*<sub>*i*</sub>
 
-**Signing:** Signing is an interactive three round protocol :  
+**Signing:** Signing is an interactive three round protocol: 
+ 
 *Round 1:* This is a commitment round. Party *i* chooses
 *r*<sub>*i*</sub> at random and compute
 *R*<sub>*i*</sub> = *r*<sub>*i*</sub> ⋅ *G*. Let
@@ -51,8 +52,29 @@ signer signature: (𝔾, *g*, *G*).
 *Y*<sub>1</sub>, ..., *Y*<sub>*n*</sub> and wait to receive
 *t*<sub>*j*</sub> = *H*<sub>2</sub>(*R*<sub>*i*</sub>) from all other
 signers *j* ≠ *i*.  
+
 *Round 2:* Send *R*<sub>*i*</sub> to all other signers corresponding to
 *Y*<sub>*i*</sub>, ..., *Y*<sub>*n*</sub> and wait to receive
 *R*<sub>*j*</sub> from all other signers *j* ≠ *i*. Check that
 *t*<sub>*j*</sub> = *H*<sub>2</sub>(*R*<sub>*j*</sub>) for all
 *j* = 1, ..., *n*.  
+
+*Round 3:* each party:  
+
+1.  Compute *a**p**k* - Key Aggregation with public keys
+    *Y*<sub>*i*</sub>, ..*Y*<sub>*n*</sub>.
+
+2.  Compute
+    *a*<sub>*i*</sub> = *H*<sub>1</sub>(*Y*<sub>*i*</sub>, {*Y*<sub>1</sub>, ..., *Y*<sub>*n*</sub>}).
+
+3.  Compute *R̂* ← <img align="middle" src="https://latex.codecogs.com/gif.latex?%5Cprod_%7Bj%3D1%7D%5E%7Bn%7D"/>*R*<sub>*j*</sub>      and
+    *c* ← *H*<sub>0</sub>(*R̂*, *a**p**k*, *m*).
+
+4.  Compute
+    *s*<sub>*i*</sub> ← *r*<sub>*i*</sub> + *c* ⋅ *x*<sub>*i*</sub> ⋅ *a*<sub>*i*</sub>mod *q*.
+
+5.  Send *s*<sub>*i*</sub> to all other signers and wait to receive
+    *s*<sub>*j*</sub> from other signers *j* ≠ *i*.
+
+6.  Compute  *s* ← <img align="middle" src="https://latex.codecogs.com/gif.latex?%24%5Csum_%7Bj%3D1%7D%5E%7Bn%7D"/>*s*<sub>*j*</sub> and output
+    (*R̂*, *s*) as the final signature
