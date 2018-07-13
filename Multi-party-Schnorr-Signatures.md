@@ -39,8 +39,9 @@ signer signature: (𝔾, *g*, *G*).
 
 **Key Generation:** Each party chooses *x* and computes
 *Y* = *x* ⋅ *G*.  
-**Key Aggregation:** Compute
-${apk \\leftarrow \\prod\_{i=1}^{n} H\_1(Y\_i,\\{Y\_1,...,Y\_n\\})\\cdot Y\_i }$.  
+**Key Aggregation:** Compute 
+<img src="https://latex.codecogs.com/gif.latex?%24%7Bapk%20%5Cleftarrow%20%5Cprod_%7Bi%3D1%7D%5E%7Bn%7D%20H_1%28Y_i%2C%5C%7BY_1%2C...%2CY_n%5C%7D%29%5Ccdot%20Y_i%20%7D%24"/>
+
 **Signing:** Signing is an interactive three round protocol :  
 *Round 1:* This is a commitment round. Party *i* chooses
 *r*<sub>*i*</sub> at random and compute
