@@ -39,7 +39,7 @@ signer signature: (𝔾, *q*, *G*).
 **Key Generation:** Each party chooses *x* and computes
 *Y* = *x* ⋅ *G*.  
 **Key Aggregation:** Compute 
-*a**p**k* ← <img align="middle" src="https://latex.codecogs.com/gif.latex?%24%7B%5Cprod_%7Bi%3D1%7D%5E%7Bn%7D%7D%24"/> *H*<sub>1</sub>(*Y*<sub>*i*</sub>, {*Y*<sub>1</sub>, ..., *Y*<sub>*n*</sub>}) ⋅ *Y*<sub>*i*</sub>
+*apk* ← <img align="middle" src="https://latex.codecogs.com/gif.latex?%24%7B%5Cprod_%7Bi%3D1%7D%5E%7Bn%7D%7D%24"/> *H*<sub>1</sub>(*Y*<sub>*i*</sub>, {*Y*<sub>1</sub>, ..., *Y*<sub>*n*</sub>}) ⋅ *Y*<sub>*i*</sub>
 
 **Signing:** Signing is an interactive three round protocol: 
  
@@ -60,14 +60,14 @@ signers *j* ≠ *i*.
 
 *Round 3:* each party:  
 
-1.  Compute *a**p**k* - Key Aggregation with public keys
+1.  Compute *apk* - Key Aggregation with public keys
     *Y*<sub>*i*</sub>, ..*Y*<sub>*n*</sub>.
 
 2.  Compute
     *a*<sub>*i*</sub> = *H*<sub>1</sub>(*Y*<sub>*i*</sub>, {*Y*<sub>1</sub>, ..., *Y*<sub>*n*</sub>}).
 
 3.  Compute *R̂* ← <img align="middle" src="https://latex.codecogs.com/gif.latex?%5Cprod_%7Bj%3D1%7D%5E%7Bn%7D"/>*R*<sub>*j*</sub>      and
-    *c* ← *H*<sub>0</sub>(*R̂*, *a**p**k*, *m*).
+    *c* ← *H*<sub>0</sub>(*R̂*, *apk*, *m*).
 
 4.  Compute
     *s*<sub>*i*</sub> ← *r*<sub>*i*</sub> + *c* ⋅ *x*<sub>*i*</sub> ⋅ *a*<sub>*i*</sub>mod *q*.
