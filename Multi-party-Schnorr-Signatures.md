@@ -36,3 +36,22 @@ sign a message. The specific protocol we describe uses hash functions
 These hash functions can be constructed from a single one using proper
 domain separation The parameters are the same as in the case of single
 signer signature: (𝔾, *g*, *G*). 
+
+**Key Generation:** Each party chooses *x* and computes
+*Y* = *x* ⋅ *G*.  
+**Key Aggregation:** Compute
+${apk \\leftarrow \\prod\_{i=1}^{n} H\_1(Y\_i,\\{Y\_1,...,Y\_n\\})\\cdot Y\_i }$.  
+**Signing:** Signing is an interactive three round protocol :  
+*Round 1:* This is a commitment round. Party *i* chooses
+*r*<sub>*i*</sub> at random and compute
+*R*<sub>*i*</sub> = *r*<sub>*i*</sub> ⋅ *G*. Let
+*t*<sub>*i*</sub> ← *H*<sub>2</sub>(*R*<sub>*i*</sub>). Send
+*t*<sub>*i*</sub> to all other signers corresponding to
+*Y*<sub>1</sub>, ..., *Y*<sub>*n*</sub> and wait to receive
+*t*<sub>*j*</sub> = *H*<sub>2</sub>(*R*<sub>*i*</sub>) from all other
+signers *j* ≠ *i*.  
+*Round 2:* Send *R*<sub>*i*</sub> to all other signers corresponding to
+*Y*<sub>*i*</sub>, ..., *Y*<sub>*n*</sub> and wait to receive
+*R*<sub>*j*</sub> from all other signers *j* ≠ *i*. Check that
+*t*<sub>*j*</sub> = *H*<sub>2</sub>(*R*<sub>*j*</sub>) for all
+*j* = 1, ..., *n*.  
