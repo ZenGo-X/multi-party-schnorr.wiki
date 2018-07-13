@@ -2,8 +2,7 @@ Simple Schnorr Signature
 ========================
 
 In this section we describe a multiparty Schnorr signature scheme for
-elliptic curves based on the work of Boneh et al. section 5.1. The same
-protocol can be found also in the MuSig paper.
+elliptic curves based on the work of Boneh et al. (*[Compact Multi-Signatures for Smaller Blockchains](https://eprint.iacr.org/2018/483.pdf) section 5.1*). The same protocol can be found also in the MuSig paper (*[Simple Schnorr Multi-Signatures with Applications to Bitcoin](https://eprint.iacr.org/2018/068.pdf)*).
 
 We first start by presenting Schnorr signature algorithm:  
 
@@ -78,3 +77,16 @@ signers *j* ≠ *i*.
 
 6.  Compute  *s* ← <img align="middle" src="https://latex.codecogs.com/gif.latex?%24%5Csum_%7Bj%3D1%7D%5E%7Bn%7D"/>*s*<sub>*j*</sub> and output
     (*R̂*, *s*) as the final signature
+
+Validation is the same as in simple Schnorr (eq. 1).  
+Conventions and preferred encodings of points and scalars can be found
+in https://github.com/sipa/bips/blob/bip-schnorr/bip-schnorr.mediawiki.
+
+
+Compact Multi-Signatures for Smaller Blockchains,
+https://eprint.iacr.org/2018/483.pdf. Visited June 6th 2018.
+
+Simple Schnorr Multi-Signatures with Applications to Bitcoin,
+https://eprint.iacr.org/2018/068.pdf. Visited July 7th 2018.
+
+https://github.com/sipa/bips/blob/bip-schnorr/bip-schnorr.mediawiki
