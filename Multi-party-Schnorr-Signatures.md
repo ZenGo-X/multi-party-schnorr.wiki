@@ -20,7 +20,7 @@ Let *R* = *k* ⋅ *G*,
 *H* : {0, 1}<sup>\*</sup> → ℤ<sub>*q*</sub>. Alice calculates
 *s* = *k* + *xc* and outputs the signature (*R*, *s*). Validation is checked simply by:
 
-*s* ⋅ *G* = *R* + *c* ⋅ *Y*                      (1)
+(1)   *s* ⋅ *G* = *R* + *c* ⋅ *Y*
 
  This is a key-prefixed variant of the scheme where the public key is
 hashed together with *R*, *m*.  
