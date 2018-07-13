@@ -25,3 +25,14 @@ Let *R* = *k* ⋅ *G*,
 
  This is a key-prefixed variant of the scheme where the public key is
 hashed together with *R*, *m*.  
+
+Multiparty Schnorr Signature
+============================
+
+Multiparty Schnorr signature scheme, also called multi-signature scheme
+is a set of protocols between *n* parties such that they can jointly
+sign a message. The specific protocol we describe uses hash functions
+*H*<sub>0</sub>, *H*<sub>1</sub>, *H*<sub>2</sub> : {0, 1}<sup>\*</sup> → ℤ<sub>*q*</sub>.
+These hash functions can be constructed from a single one using proper
+domain separation The parameters are the same as in the case of single
+signer signature: (𝔾, *g*, *G*). 
