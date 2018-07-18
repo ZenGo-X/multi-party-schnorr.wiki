@@ -79,4 +79,4 @@ signers *j* ≠ *i*.
     (*R̂*, *s*) as the final signature
 
 Validation is the same as in simple Schnorr (eq. 1). Conventions and preferred encodings of points and scalars can be found in https://github.com/sipa/bips/blob/bip-schnorr/bip-schnorr.mediawiki. Specifically pay attention 
-that in the proposal  *k* is not chosen in random but derived from the private key: *k* = *x*|*m**m**o**d**q*
+that in the proposal  *k* is not chosen in random but derived from the private key: *k* = *H*(*x*||*m*)mod *q*
