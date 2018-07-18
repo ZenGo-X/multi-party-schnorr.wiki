@@ -78,4 +78,5 @@ signers *j* ≠ *i*.
 6.  Compute  *s* ← <img align="middle" src="https://latex.codecogs.com/gif.latex?%24%5Csum_%7Bj%3D1%7D%5E%7Bn%7D"/>*s*<sub>*j*</sub> and output
     (*R̂*, *s*) as the final signature
 
-Validation is the same as in simple Schnorr (eq. 1). Conventions and preferred encodings of points and scalars can be found in https://github.com/sipa/bips/blob/bip-schnorr/bip-schnorr.mediawiki.
+Validation is the same as in simple Schnorr (eq. 1). Conventions and preferred encodings of points and scalars can be found in https://github.com/sipa/bips/blob/bip-schnorr/bip-schnorr.mediawiki. Specifically pay attention 
+that in the proposal  *k* is not chosen in random but derived from the private key:  ''k = int(hash(bytes(d) || m)) mod n''
