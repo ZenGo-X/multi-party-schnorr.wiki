@@ -1,8 +1,10 @@
-Simple Schnorr Signature
-========================
-
 In this section we describe a multiparty Schnorr signature scheme for
 elliptic curves based on the work of Boneh et al. (*[Compact Multi-Signatures for Smaller Blockchains](https://eprint.iacr.org/2018/483.pdf) section 5.1*). The same protocol can be found also in the MuSig paper (*[Simple Schnorr Multi-Signatures with Applications to Bitcoin](https://eprint.iacr.org/2018/068.pdf)*).
+
+
+
+Simple Schnorr Signature
+========================
 
 We first start by presenting Schnorr signature algorithm:  
 
